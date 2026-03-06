@@ -22,7 +22,9 @@ defineProps<{
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="less">
+@import '../assets/variables.less';
+
 .note-display {
   display: flex;
   align-items: center;
@@ -42,24 +44,24 @@ defineProps<{
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #666;
+  color: @text-dim;
 }
 
 .note {
   font-size: 2.2rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: @text;
   min-width: 3rem;
   text-align: center;
-}
 
-.note.dim {
-  color: #444;
+  &.dim {
+    color: @border;
+  }
 }
 
 .divider {
   font-size: 1.2rem;
-  color: #444;
+  color: @border;
   margin-top: 1.2rem;
 }
 </style>

@@ -27,7 +27,9 @@ const colorClass = computed(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="less">
+@import '../assets/variables.less';
+
 .cents-display {
   font-size: 1rem;
   font-weight: 600;
@@ -35,10 +37,10 @@ const colorClass = computed(() => {
   color: #555;
   min-width: 7rem;
   text-align: center;
-  transition: color 150ms ease;
-}
+  transition: color @transition-fast;
 
-.cents-display.green { color: #22c55e; }
-.cents-display.yellow { color: #eab308; }
-.cents-display.red { color: #ef4444; }
+  &.green  { color: @green; }
+  &.yellow { color: @yellow; }
+  &.red    { color: @red; }
+}
 </style>

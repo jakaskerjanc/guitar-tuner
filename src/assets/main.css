@@ -1,8 +1,0 @@
-/* Base styles — global resets are in App.vue <style> */
-:root {
-  color-scheme: dark;
-}
-
-button {
-  font-family: inherit;
-}

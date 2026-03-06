@@ -93,7 +93,9 @@ const ticks = computed(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="less">
+@import '../assets/variables.less';
+
 .meter-wrap {
   display: flex;
   flex-direction: column;
@@ -110,12 +112,12 @@ const ticks = computed(() => {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   font-weight: 700;
-  color: #333;
-  transition: color 200ms ease;
-}
+  color: @text-faint;
+  transition: color @transition-med;
 
-.in-tune-indicator.active {
-  color: #22c55e;
-  text-shadow: 0 0 8px #22c55e88;
+  &.active {
+    color: @green;
+    text-shadow: 0 0 8px fade(@green, 53%);
+  }
 }
 </style>

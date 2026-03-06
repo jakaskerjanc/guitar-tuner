@@ -36,7 +36,9 @@ const emit = defineEmits<{
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="less">
+@import '../assets/variables.less';
+
 .string-selector {
   display: flex;
   flex-direction: column;
@@ -55,47 +57,16 @@ const emit = defineEmits<{
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  border: 2px solid #444;
-  background: #1e1e30;
-  color: #aaa;
   font-size: 0.8rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 150ms ease;
-}
-
-.string-btn:hover {
-  border-color: #6366f1;
-  color: #fff;
-}
-
-.string-btn.active {
-  border-color: #6366f1;
-  background: #6366f1;
-  color: #fff;
+  .pill-btn-base();
 }
 
 .auto-btn {
   padding: 0.35rem 1.2rem;
-  border-radius: 999px;
-  border: 2px solid #444;
-  background: #1e1e30;
-  color: #aaa;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: all 150ms ease;
-}
-
-.auto-btn.active {
-  border-color: #6366f1;
-  background: #6366f1;
-  color: #fff;
-}
-
-.auto-btn:hover {
-  border-color: #6366f1;
-  color: #fff;
+  .pill-btn-base();
 }
 </style>

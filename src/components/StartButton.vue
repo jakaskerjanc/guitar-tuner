@@ -35,7 +35,9 @@ const emit = defineEmits<{
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="less">
+@import '../assets/variables.less';
+
 .start-wrap {
   display: flex;
   flex-direction: column;
@@ -45,43 +47,37 @@ const emit = defineEmits<{
 
 .start-btn,
 .stop-btn {
-  padding: 0.75rem 2.5rem;
-  border-radius: 999px;
-  border: none;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 150ms ease;
+  .btn-base();
 }
 
 .start-btn {
-  background: #6366f1;
+  background: @indigo;
   color: #fff;
-}
 
-.start-btn:hover:not(:disabled) {
-  background: #818cf8;
-}
+  &:hover:not(:disabled) {
+    background: @indigo-light;
+  }
 
-.start-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 .stop-btn {
   background: transparent;
-  border: 2px solid #444;
-  color: #aaa;
-}
+  border: 2px solid @border;
+  color: @text-muted;
 
-.stop-btn:hover {
-  border-color: #ef4444;
-  color: #ef4444;
+  &:hover {
+    border-color: @red;
+    color: @red;
+  }
 }
 
 .denied-msg {
   font-size: 0.85rem;
-  color: #ef4444;
+  color: @red;
   text-align: center;
   max-width: 280px;
   line-height: 1.5;

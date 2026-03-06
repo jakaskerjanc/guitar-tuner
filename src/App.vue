@@ -55,20 +55,9 @@ usePitchDetector(analyserNode)
   </div>
 </template>
 
-<style>
-/* Global reset */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<style scoped lang="less">
+@import './assets/variables.less';
 
-body {
-  background: #0f0f1a;
-  color: #e2e8f0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  min-height: 100dvh;
-  -webkit-font-smoothing: antialiased;
-}
-</style>
-
-<style scoped>
 .app {
   min-height: 100dvh;
   display: flex;
@@ -78,14 +67,14 @@ body {
 header {
   padding: 1.25rem 1rem 0.75rem;
   text-align: center;
-  border-bottom: 1px solid #1e1e30;
-}
+  border-bottom: 1px solid @border-dark;
 
-h1 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #94a3b8;
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+  }
 }
 
 main {

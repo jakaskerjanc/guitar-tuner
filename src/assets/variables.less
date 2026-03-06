@@ -1,0 +1,52 @@
+// Colors
+@bg:           #0f0f1a;
+@bg-card:      #1e1e30;
+@bg-arc:       #2a2a3e;
+@border:       #444;
+@border-dark:  #1e1e30;
+
+@indigo:       #6366f1;
+@indigo-light: #818cf8;
+@green:        #22c55e;
+@yellow:       #eab308;
+@red:          #ef4444;
+
+@text:         #e2e8f0;
+@text-muted:   #aaa;
+@text-dim:     #666;
+@text-faint:   #333;
+
+// Transitions
+@transition-fast: 150ms ease;
+@transition-med:  200ms ease;
+
+// Button base
+.btn-base() {
+  padding: 0.75rem 2.5rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all @transition-fast;
+}
+
+.pill-btn-base() {
+  border-radius: 999px;
+  border: 2px solid @border;
+  background: @bg-card;
+  color: @text-muted;
+  cursor: pointer;
+  transition: all @transition-fast;
+
+  &:hover {
+    border-color: @indigo;
+    color: #fff;
+  }
+
+  &.active {
+    border-color: @indigo;
+    background: @indigo;
+    color: #fff;
+  }
+}
