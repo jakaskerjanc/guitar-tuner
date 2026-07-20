@@ -2,88 +2,62 @@
 import { useTunerStore } from './stores/tuner'
 import { useAudioInput } from './composables/useAudioInput'
 import { usePitchDetector } from './composables/usePitchDetector'
-import { GUITAR_STRINGS } from './utils/guitarStrings'
-import TunerMeter from './components/TunerMeter.vue'
+import TopBar from './components/TopBar.vue'
+import StartOverlay from './components/StartOverlay.vue'
+import ModeStrip from './components/ModeStrip.vue'
 import StringSelector from './components/StringSelector.vue'
-import NoteDisplay from './components/NoteDisplay.vue'
-import StartButton from './components/StartButton.vue'
-import CentsDisplay from './components/CentsDisplay.vue'
+import FaceRail from './components/FaceRail.vue'
 
 const store = useTunerStore()
-const { analyserNode, start, stop } = useAudioInput()
+const { analyserNode, start } = useAudioInput()
 usePitchDetector(analyserNode)
-
 </script>
 
 <template>
   <div class="app">
-    <header>
-      <h1>Guitar Tuner</h1>
-    </header>
+    <div class="screen">
+      <TopBar />
 
-    <main>
-      <TunerMeter
-        :cents="store.isListening ? store.centsDeviation : null"
-        :is-in-tune="store.tuningStatus === 'in-tune'"
-      />
+      <main class="stage">
+        <FaceRail v-if="store.isListening" />
+        <StartOverlay v-else :status="store.permissionState" @start="start" />
+      </main>
 
-      <NoteDisplay
-        :detected-note="store.isListening ? store.detectedNoteName : null"
-        :target-note="store.targetString.note"
-        :cents-deviation="store.isListening ? store.centsDeviation : null"
-      />
-
-      <CentsDisplay
-        :cents="store.isListening && store.detectionConfidence > 0.3 ? store.centsDeviation : null"
-      />
-
-      <StringSelector
-        :strings="GUITAR_STRINGS"
-        :active-index="store.targetStringIndex"
-        :auto-detect="store.isAutoDetect"
-        @select="store.setTargetString"
-        @toggle-auto-detect="store.toggleAutoDetect"
-      />
-
-      <StartButton
-        :permission-state="store.permissionState"
-        :is-listening="store.isListening"
-        @start="start"
-        @stop="stop"
-      />
-    </main>
+      <ModeStrip />
+      <StringSelector />
+    </div>
   </div>
 </template>
 
 <style scoped lang="less">
-@import './assets/variables.less';
-
 .app {
-  min-height: 100dvh;
+  width: 100%;
+  height: 100dvh;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  position: relative;
 }
 
-header {
-  padding: 1.25rem 1rem 0.75rem;
-  text-align: center;
-  border-bottom: 1px solid @border-dark;
-
-  h1 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: #94a3b8;
-  }
-}
-
-main {
+.stage {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  padding: 2rem 1rem;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 16px 22px;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .stage {
+    padding: 10px 16px;
+  }
 }
 </style>

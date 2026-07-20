@@ -2,27 +2,65 @@ import { watch, onUnmounted } from 'vue'
 import type { ShallowRef } from 'vue'
 import { useTunerStore } from '../stores/tuner'
 import { yin } from '../utils/yin'
-import { frequencyToNoteName, centsFromString, findNearestString } from '../utils/noteUtils'
-import { GUITAR_STRINGS } from '../utils/guitarStrings'
+import { freqToMidiFloat, midiToFreq, noteInfo } from '../utils/tunings'
+import type { Detection, InstrumentString } from '../types/tuner'
 
 const BUFFER_SIZE = 2048
 const RMS_THRESHOLD = 0.01
-const EMA_ALPHA = 0.15
-const AUTO_DETECT_HOLD_MS = 500
+/** Log-domain smoothing weight for the previous frequency estimate. */
+const FREQ_SMOOTH = 0.78
+/** Hold the last reading for this many silent frames to avoid flicker. */
+const SILENCE_HOLD_FRAMES = 18
 
 export function usePitchDetector(analyserNode: ShallowRef<AnalyserNode | null>) {
   const store = useTunerStore()
   const buffer = new Float32Array(BUFFER_SIZE)
 
   let rafHandle = 0
-  let smoothedCents = 0
-  let autoDetectCandidateIndex = -1
-  let autoDetectCandidateSince = 0
+  let smoothFreq: number | null = null
+  let lastResult: Detection | null = null
+  let silentFrames = 0
 
   function rms(buf: Float32Array): number {
     let sum = 0
     for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i]
     return Math.sqrt(sum / buf.length)
+  }
+
+  function analyze(freq: number): Detection {
+    const refA = store.refA
+    const mFloat = freqToMidiFloat(freq, refA)
+
+    let targetM: number
+    let string: InstrumentString | null = null
+
+    if (store.mode === 'instrument') {
+      let best = store.tuning.strings[0]
+      let bestDiff = Infinity
+      for (const s of store.tuning.strings) {
+        const d = Math.abs(mFloat - s.midi)
+        if (d < bestDiff) {
+          bestDiff = d
+          best = s
+        }
+      }
+      targetM = best.midi
+      string = best
+    } else {
+      targetM = Math.round(mFloat)
+    }
+
+    const cents = Math.max(-50, Math.min(50, (mFloat - targetM) * 100))
+    const info = noteInfo(targetM)
+    return {
+      detected: true,
+      freq,
+      note: info.name,
+      octave: info.oct,
+      cents,
+      targetFreq: midiToFreq(targetM, refA),
+      string,
+    }
   }
 
   function loop() {
@@ -32,47 +70,34 @@ export function usePitchDetector(analyserNode: ShallowRef<AnalyserNode | null>) 
 
     analyser.getFloatTimeDomainData(buffer)
 
-    if (rms(buffer) < RMS_THRESHOLD) {
-      store.updateDetection(0, '', 0, 0)
-      smoothedCents = 0
-      return
-    }
+    let result: Detection
+    const freq = rms(buffer) < RMS_THRESHOLD ? -1 : yin(buffer, analyser.context.sampleRate)
 
-    const sampleRate = analyser.context.sampleRate
-    const freq = yin(buffer, sampleRate)
-
-    if (freq <= 0) {
-      store.updateDetection(0, '', 0, 0)
-      return
-    }
-
-    const noteName = frequencyToNoteName(freq)
-
-    // Auto-detect: find nearest string with hysteresis
-    if (store.isAutoDetect) {
-      const nearest = findNearestString(freq)
-      if (nearest.index === autoDetectCandidateIndex) {
-        if (Date.now() - autoDetectCandidateSince >= AUTO_DETECT_HOLD_MS) {
-          store.targetStringIndex = nearest.index
-        }
+    if (freq > 0 && freq < 2000) {
+      silentFrames = 0
+      smoothFreq = smoothFreq == null ? freq : smoothFreq * FREQ_SMOOTH + freq * (1 - FREQ_SMOOTH)
+      result = analyze(smoothFreq)
+      lastResult = result
+    } else {
+      silentFrames++
+      if (silentFrames < SILENCE_HOLD_FRAMES && lastResult) {
+        result = lastResult
       } else {
-        autoDetectCandidateIndex = nearest.index
-        autoDetectCandidateSince = Date.now()
+        smoothFreq = null
+        lastResult = null
+        result = {
+          detected: false,
+          freq: null,
+          note: null,
+          octave: null,
+          cents: null,
+          targetFreq: null,
+          string: null,
+        }
       }
     }
 
-    const targetString = GUITAR_STRINGS[store.targetStringIndex]
-    const rawCents = centsFromString(freq, targetString)
-
-    // Clamp to reasonable range before smoothing
-    const clampedCents = Math.max(-50, Math.min(50, rawCents))
-    smoothedCents = smoothedCents * (1 - EMA_ALPHA) + clampedCents * EMA_ALPHA
-
-    // Confidence: how close we are to the target string (within 1 semitone = 100 cents)
-    const absDeviation = Math.abs(centsFromString(freq, targetString))
-    const confidence = absDeviation < 100 ? 1 - absDeviation / 100 : 0
-
-    store.updateDetection(freq, noteName, smoothedCents, confidence)
+    store.updateDetection(result)
   }
 
   function startLoop() {
@@ -84,9 +109,10 @@ export function usePitchDetector(analyserNode: ShallowRef<AnalyserNode | null>) 
     if (rafHandle) {
       cancelAnimationFrame(rafHandle)
       rafHandle = 0
-      smoothedCents = 0
-      autoDetectCandidateIndex = -1
     }
+    smoothFreq = null
+    lastResult = null
+    silentFrames = 0
   }
 
   watch(analyserNode, (node) => {

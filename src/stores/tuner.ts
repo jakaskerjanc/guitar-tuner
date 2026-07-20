@@ -1,32 +1,37 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { GUITAR_STRINGS } from '../utils/guitarStrings'
-import { findNearestString } from '../utils/noteUtils'
-import type { PermissionState, TuningStatus } from '../types/tuner'
+import { TUNINGS } from '../utils/tunings'
+import type { Detection, InstrumentId, PermissionState, TunerMode } from '../types/tuner'
+
+/** Cents within ±TOLERANCE count as in tune. */
+export const TOLERANCE = 5
+
+const EMPTY: Detection = {
+  detected: false,
+  freq: null,
+  note: null,
+  octave: null,
+  cents: null,
+  targetFreq: null,
+  string: null,
+}
 
 export const useTunerStore = defineStore('tuner', () => {
   const isListening = ref(false)
   const permissionState = ref<PermissionState>('idle')
-  const detectedFrequency = ref<number | null>(null)
-  const detectedNoteName = ref<string | null>(null)
-  const centsDeviation = ref<number | null>(null)
-  const targetStringIndex = ref(0)
-  const isAutoDetect = ref(true)
-  const detectionConfidence = ref(0)
 
-  const targetString = computed(() => GUITAR_STRINGS[targetStringIndex.value])
+  const refA = ref(440)
+  const instrument = ref<InstrumentId>('guitar')
+  const mode = ref<TunerMode>('chromatic')
 
-  const tuningStatus = computed((): TuningStatus => {
-    const cents = centsDeviation.value
-    if (cents === null || detectionConfidence.value < 0.5) return null
-    if (Math.abs(cents) < 5) return 'in-tune'
-    return cents < 0 ? 'flat' : 'sharp'
-  })
+  const detection = ref<Detection>({ ...EMPTY })
 
-  const nearestString = computed(() => {
-    if (detectedFrequency.value === null) return null
-    return findNearestString(detectedFrequency.value)
-  })
+  const tuning = computed(() => TUNINGS[instrument.value])
+
+  /** String currently detected under the tuner (instrument mode only). */
+  const detectedString = computed(() =>
+    mode.value === 'instrument' && detection.value.detected ? detection.value.string : null,
+  )
 
   function startListening() {
     isListening.value = true
@@ -35,56 +40,50 @@ export const useTunerStore = defineStore('tuner', () => {
 
   function stopListening() {
     isListening.value = false
-    detectedFrequency.value = null
-    detectedNoteName.value = null
-    centsDeviation.value = null
-    detectionConfidence.value = 0
-  }
-
-  function setTargetString(index: number) {
-    if (index >= 0 && index < GUITAR_STRINGS.length) {
-      targetStringIndex.value = index
-      isAutoDetect.value = false
-    }
-  }
-
-  function toggleAutoDetect() {
-    isAutoDetect.value = !isAutoDetect.value
+    detection.value = { ...EMPTY }
   }
 
   function setPermissionState(state: PermissionState) {
     permissionState.value = state
   }
 
-  function updateDetection(
-    freq: number,
-    note: string,
-    cents: number,
-    confidence: number
-  ) {
-    detectedFrequency.value = freq
-    detectedNoteName.value = note
-    centsDeviation.value = cents
-    detectionConfidence.value = confidence
+  function setInstrument(id: InstrumentId) {
+    instrument.value = id
+  }
+
+  function setMode(m: TunerMode) {
+    mode.value = m
+  }
+
+  function toggleAuto() {
+    mode.value = mode.value === 'chromatic' ? 'instrument' : 'chromatic'
+  }
+
+  /** Adjust reference pitch, clamped to a sane concert range. */
+  function stepRefA(delta: number) {
+    refA.value = Math.max(432, Math.min(446, refA.value + delta))
+  }
+
+  function updateDetection(d: Detection) {
+    detection.value = d
   }
 
   return {
     isListening,
     permissionState,
-    detectedFrequency,
-    detectedNoteName,
-    centsDeviation,
-    targetStringIndex,
-    isAutoDetect,
-    detectionConfidence,
-    targetString,
-    tuningStatus,
-    nearestString,
+    refA,
+    instrument,
+    mode,
+    detection,
+    tuning,
+    detectedString,
     startListening,
     stopListening,
-    setTargetString,
-    toggleAutoDetect,
     setPermissionState,
+    setInstrument,
+    setMode,
+    toggleAuto,
+    stepRefA,
     updateDetection,
   }
 })

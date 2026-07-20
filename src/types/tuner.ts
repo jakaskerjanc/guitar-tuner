@@ -1,20 +1,36 @@
-export interface GuitarString {
-  index: number
+export interface InstrumentString {
+  /** String number as printed on the instrument (highest number = lowest/thickest string). */
+  str: number
+  /** Note letter, e.g. 'E', 'A', 'C#'. */
   name: string
-  note: string
-  frequency: number
+  /** Scientific octave. */
+  oct: number
+  /** MIDI note number (A4 = 69). */
+  midi: number
 }
 
-export type TuningStatus = 'in-tune' | 'flat' | 'sharp' | null
+export interface Tuning {
+  id: InstrumentId
+  label: string
+  strings: InstrumentString[]
+}
+
+export type InstrumentId = 'guitar' | 'bass' | 'ukulele'
+
+/** chromatic = detect any note; instrument = snap to nearest string in tuning. */
+export type TunerMode = 'chromatic' | 'instrument'
+
 export type PermissionState = 'idle' | 'requesting' | 'granted' | 'denied'
 
-export interface TunerState {
-  isListening: boolean
-  permissionState: PermissionState
-  detectedFrequency: number | null
-  detectedNoteName: string | null
-  centsDeviation: number | null
-  targetStringIndex: number
-  isAutoDetect: boolean
-  detectionConfidence: number
+export interface Detection {
+  detected: boolean
+  freq: number | null
+  /** Note letter of the target (rounded) note. */
+  note: string | null
+  octave: number | null
+  /** Cents offset from the target, clamped to [-50, 50]. */
+  cents: number | null
+  targetFreq: number | null
+  /** Matched string (instrument mode only). */
+  string: InstrumentString | null
 }
