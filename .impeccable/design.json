@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T23:25:26+00:00",
+  "title": "Design System: Guitar Tuner",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#000",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.96 0.008 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(0.74 0.012 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(0.6 0.012 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "oklch(0.26 0.008 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Raise",
+        "canonical": "oklch(0.16 0.006 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "raise-2": {
+        "role": "neutral",
+        "displayName": "Raise 2",
+        "canonical": "oklch(0.21 0.008 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(0.12 0.005 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 200)",
+          "oklch(0.25 0.008 200)",
+          "oklch(0.36 0.008 200)",
+          "oklch(0.48 0.008 200)",
+          "oklch(0.6 0.008 200)",
+          "oklch(0.72 0.008 200)",
+          "oklch(0.84 0.008 200)",
+          "oklch(0.95 0.008 200)"
+        ]
+      },
+      "flat-blue": {
+        "role": "secondary",
+        "displayName": "Flat Blue",
+        "canonical": "#4f6eff",
+        "tonalRamp": [
+          "oklch(0.15 0.077 270)",
+          "oklch(0.25 0.132 270)",
+          "oklch(0.36 0.187 270)",
+          "oklch(0.48 0.22 270)",
+          "oklch(0.6 0.22 270)",
+          "oklch(0.72 0.187 270)",
+          "oklch(0.84 0.121 270)",
+          "oklch(0.95 0.044 270)"
+        ]
+      },
+      "sharp-red": {
+        "role": "secondary",
+        "displayName": "Sharp Red",
+        "canonical": "#ff5050",
+        "tonalRamp": [
+          "oklch(0.15 0.077 25)",
+          "oklch(0.25 0.132 25)",
+          "oklch(0.36 0.187 25)",
+          "oklch(0.48 0.22 25)",
+          "oklch(0.6 0.22 25)",
+          "oklch(0.72 0.187 25)",
+          "oklch(0.84 0.121 25)",
+          "oklch(0.95 0.044 25)"
+        ]
+      },
+      "tune-green": {
+        "role": "primary",
+        "displayName": "Tune Green",
+        "canonical": "#33f06e",
+        "tonalRamp": [
+          "oklch(0.15 0.077 150)",
+          "oklch(0.25 0.132 150)",
+          "oklch(0.36 0.187 150)",
+          "oklch(0.48 0.22 150)",
+          "oklch(0.6 0.22 150)",
+          "oklch(0.72 0.187 150)",
+          "oklch(0.84 0.121 150)",
+          "oklch(0.95 0.044 150)"
+        ]
+      },
+      "tune-ink": {
+        "role": "primary",
+        "displayName": "Tune Ink",
+        "canonical": "#04230f",
+        "tonalRamp": [
+          "oklch(0.15 0.077 150)",
+          "oklch(0.25 0.132 150)",
+          "oklch(0.36 0.187 150)",
+          "oklch(0.48 0.22 150)",
+          "oklch(0.6 0.22 150)",
+          "oklch(0.72 0.187 150)",
+          "oklch(0.84 0.121 150)",
+          "oklch(0.95 0.044 150)"
+        ]
+      },
+      "cue-cyan": {
+        "role": "tertiary",
+        "displayName": "Control Cue Cyan",
+        "canonical": "#35d2f4",
+        "tonalRamp": [
+          "oklch(0.15 0.049 215)",
+          "oklch(0.25 0.084 215)",
+          "oklch(0.36 0.119 215)",
+          "oklch(0.48 0.14 215)",
+          "oklch(0.6 0.14 215)",
+          "oklch(0.72 0.119 215)",
+          "oklch(0.84 0.077 215)",
+          "oklch(0.95 0.028 215)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "note": {
+        "displayName": "Note",
+        "purpose": "The detected note name only; 96px compact height, 156px from 720px wide."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Start panel title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Top-bar values, sheet titles, string chip letters (700)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Start copy, settings and tuning row labels."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Cents error and detected/target values."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Row hints, tuning note lists, the String N caption."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase segment options, sheet group headings, instrument family."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every UI state change."
+      },
+      {
+        "name": "dur-fast",
+        "value": "160ms",
+        "purpose": "Colour, border and background changes."
+      },
+      {
+        "name": "dur",
+        "value": "240ms",
+        "purpose": "Movement: segment thumb, toggle knob, wedge nudge, sheet rise, note colour."
+      },
+      {
+        "name": "needle-ease",
+        "value": "per 60 Hz tick: rise 30% of gap, fall 10%, snap within 0.03",
+        "purpose": "Needle dot levels (src/tuner/needleModel.ts)."
+      },
+      {
+        "name": "err-follow",
+        "value": "120ms linear",
+        "purpose": "Cents label tracking the pointer."
+      },
+      {
+        "name": "breathe",
+        "value": "1.6s ease-in-out infinite, scale 0.94",
+        "purpose": "Mic button while the microphone starts."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-h",
+        "value": "(max-height: 700px)"
+      },
+      {
+        "name": "wide",
+        "value": "(min-width: 720px)"
+      },
+      {
+        "name": "narrow-topbar",
+        "value": "(max-width: 420px)"
+      },
+      {
+        "name": "narrow-seg",
+        "value": "(max-width: 380px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Segment Slider",
+      "kind": "custom",
+      "refersTo": "segment-slider",
+      "description": "Two-option pill switch for precision and mode, with a sliding thumb.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><span class=\"ds-seg-thumb\"></span><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"true\">MED</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">HIGH</button></div>",
+      "css": ".ds-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line,oklch(0.26 0.008 200));border-radius:999px;padding:3px;background:#000;font-family:'Archivo', system-ui, sans-serif} .ds-seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:oklch(0.21 0.008 200);transition:transform 240ms cubic-bezier(0.16,1,0.3,1)} .ds-seg-opt{position:relative;min-height:38px;padding:0 14px;border:none;background:none;border-radius:999px;font:600 12px/1 'Archivo', system-ui, sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.6 0.012 200);cursor:pointer;transition:color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-seg-opt[aria-checked='true']{color:oklch(0.96 0.008 200)} .ds-seg-opt:hover{color:oklch(0.74 0.012 200)} .ds-seg-opt[aria-checked='true']:hover{color:oklch(0.96 0.008 200)} .ds-seg-opt:focus-visible{outline:2px solid #35d2f4;outline-offset:0} .ds-seg-opt:active{color:oklch(0.96 0.008 200)}"
+    },
+    {
+      "name": "String Chip",
+      "kind": "chip",
+      "refersTo": "string-chip",
+      "description": "Circular string indicator; outline colour shows flat, sharp or in tune, green fill once confirmed.",
+      "html": "<div class=\"ds-strs\"><span class=\"ds-str\">E</span><span class=\"ds-str ds-flat\">A</span><span class=\"ds-str ds-sharp\">D</span><span class=\"ds-str ds-in\">G</span><span class=\"ds-str ds-done\">B</span></div>",
+      "css": ".ds-strs{display:flex;gap:8px;background:#000;padding:8px} .ds-str{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid oklch(0.26 0.008 200);font:700 17px/1 'Archivo', system-ui, sans-serif;color:oklch(0.74 0.012 200);transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),background 160ms cubic-bezier(0.16,1,0.3,1)} .ds-str:hover{border-color:oklch(0.6 0.012 200)} .ds-flat{border-color:#4f6eff;color:oklch(0.96 0.008 200)} .ds-sharp{border-color:#ff5050;color:oklch(0.96 0.008 200)} .ds-in{border-color:#33f06e;color:oklch(0.96 0.008 200)} .ds-done{border-color:#33f06e;background:#33f06e;color:#04230f}"
+    },
+    {
+      "name": "Mic Button",
+      "kind": "button",
+      "refersTo": "mic-button",
+      "description": "The single start action: a cyan disc that asks for the microphone.",
+      "html": "<button class=\"ds-mic\" aria-label=\"Start tuning\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></button>",
+      "css": ".ds-mic{width:112px;height:112px;border-radius:50%;border:none;display:grid;place-items:center;background:#35d2f4;color:#000;cursor:pointer;transition:transform 240ms cubic-bezier(0.16,1,0.3,1)} .ds-mic:hover{transform:scale(1.04)} .ds-mic:active{transform:scale(0.97)} .ds-mic:focus-visible{outline:2px solid #35d2f4;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Pill Button",
+      "kind": "button",
+      "refersTo": "outline-pill",
+      "description": "Secondary text action on black, such as Restore defaults.",
+      "html": "<button class=\"ds-pill\">Restore defaults</button>",
+      "css": ".ds-pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid oklch(0.26 0.008 200);background:#000;font:500 14px/1 'Archivo', system-ui, sans-serif;color:oklch(0.74 0.012 200);cursor:pointer;transition:color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-pill:hover{color:oklch(0.96 0.008 200);border-color:oklch(0.6 0.012 200)} .ds-pill:focus-visible{outline:2px solid #35d2f4;outline-offset:3px} .ds-pill:active{background:oklch(0.21 0.008 200)}"
+    },
+    {
+      "name": "Tuning Chip",
+      "kind": "chip",
+      "refersTo": "tuning-chip",
+      "description": "Recently used tuning, family prefix in dim ink.",
+      "html": "<button class=\"ds-tchip\"><span class=\"ds-tfam\">Bass</span> Standard</button>",
+      "css": ".ds-tchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid oklch(0.26 0.008 200);background:#000;font:500 14px/1 'Archivo', system-ui, sans-serif;color:oklch(0.96 0.008 200);cursor:pointer;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),background 160ms cubic-bezier(0.16,1,0.3,1)} .ds-tfam{color:oklch(0.6 0.012 200)} .ds-tchip:hover{border-color:oklch(0.6 0.012 200);background:oklch(0.16 0.006 200)} .ds-tchip:focus-visible{outline:2px solid #35d2f4;outline-offset:3px} .ds-tchip:active{background:oklch(0.21 0.008 200)}"
+    },
+    {
+      "name": "Toggle Row",
+      "kind": "input",
+      "refersTo": "toggle-switch",
+      "description": "Settings row with label, hint and a pill switch that turns cyan when on.",
+      "html": "<button class=\"ds-tog\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-tog-text\"><span class=\"ds-tog-label\">In-tune sound</span><span class=\"ds-tog-hint\">A short chime when a string is confirmed.</span></span><span class=\"ds-sw\"><span class=\"ds-knob\"></span></span></button>",
+      "css": ".ds-tog{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:10px 0;border:none;background:oklch(0.12 0.005 200);text-align:left;cursor:pointer;font-family:'Archivo', system-ui, sans-serif;color:oklch(0.96 0.008 200)} .ds-tog-text{flex:1;display:flex;flex-direction:column;gap:2px} .ds-tog-label{font-size:15px;font-weight:500} .ds-tog-hint{font-size:13px;color:oklch(0.6 0.012 200)} .ds-sw{flex-shrink:0;width:44px;height:26px;border-radius:999px;background:oklch(0.21 0.008 200);border:1px solid oklch(0.26 0.008 200);position:relative;transition:background 160ms cubic-bezier(0.16,1,0.3,1)} .ds-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:oklch(0.74 0.012 200);transition:transform 240ms cubic-bezier(0.16,1,0.3,1)} .ds-tog[aria-checked='true'] .ds-sw{background:#35d2f4;border-color:#35d2f4} .ds-tog[aria-checked='true'] .ds-knob{transform:translateX(18px);background:#000} .ds-tog:hover .ds-sw{border-color:oklch(0.6 0.012 200)} .ds-tog:focus-visible{outline:2px solid #35d2f4;outline-offset:3px} .ds-tog:active .ds-knob{width:20px}"
+    },
+    {
+      "name": "Stepper",
+      "kind": "input",
+      "refersTo": "stepper-button",
+      "description": "Two outlined circles around a tabular value, for A4, capo and the HIGH window.",
+      "html": "<div class=\"ds-step-ctl\"><button class=\"ds-step\" aria-label=\"Lower\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M3 8h10\"/></svg></button><span class=\"ds-step-val\">440<small>Hz</small></span><button class=\"ds-step\" aria-label=\"Raise\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M3 8h10M8 3v10\"/></svg></button></div>",
+      "css": ".ds-step-ctl{display:flex;align-items:center;gap:4px;background:oklch(0.12 0.005 200);padding:8px;font-family:'Archivo', system-ui, sans-serif;color:oklch(0.96 0.008 200);font-variant-numeric:tabular-nums} .ds-step{width:40px;height:40px;border-radius:50%;border:1px solid oklch(0.26 0.008 200);background:none;display:grid;place-items:center;color:oklch(0.74 0.012 200);cursor:pointer;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-step:hover{border-color:oklch(0.6 0.012 200);color:oklch(0.96 0.008 200)} .ds-step:active{background:oklch(0.21 0.008 200)} .ds-step:focus-visible{outline:2px solid #35d2f4;outline-offset:3px} .ds-step:disabled{opacity:0.35;cursor:default} .ds-step-val{min-width:76px;text-align:center;font-size:18px;font-weight:600} .ds-step-val small{margin-left:3px;font-size:12px;font-weight:500;color:oklch(0.6 0.012 200)}"
+    },
+    {
+      "name": "Dot Needle",
+      "kind": "custom",
+      "refersTo": "needle",
+      "description": "Signature: a row of dots that stretch into round-capped bars toward flat (blue) or sharp (red), with a green centre and zone.",
+      "html": "<div class=\"ds-needle\"><span class=\"ds-end\">−50</span><div class=\"ds-dots\"><i></i><i></i><i></i><i class=\"ds-b ds-f\" style=\"height:56px\"></i><i class=\"ds-b ds-f\" style=\"height:80px\"></i><i class=\"ds-b ds-g\" style=\"height:24px\"></i><i class=\"ds-g\"></i><i></i><i></i><i></i></div><span class=\"ds-end\">+50</span></div>",
+      "css": ".ds-needle{display:flex;align-items:center;gap:6px;background:#000;padding:12px;font:600 12px/1 'Archivo', system-ui, sans-serif;color:oklch(0.6 0.012 200);font-variant-numeric:tabular-nums} .ds-end{width:34px;text-align:center} .ds-dots{flex:1;height:96px;display:flex;align-items:center;justify-content:space-between} .ds-dots i{width:12px;height:12px;border-radius:999px;background:rgba(228,242,242,0.5);transition:height 240ms cubic-bezier(0.16,1,0.3,1)} .ds-dots i.ds-f{background:#4f6eff} .ds-dots i.ds-g{background:#33f06e} .ds-dots i:hover,.ds-dots i:focus-visible,.ds-dots i:active{outline:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Row of Lights",
+    "overview": "The tuner is a strip of lamps on a black panel, read from across a room. The needle is not a dial: it is a row of round dots that stretch into vertical bars where the pitch lands, with a green zone that fills outward from the two centre dots while the in-tune state is held, and a burst that sweeps the whole row green to confirm. Everything else on the screen exists to frame that row and the single huge note name beneath it.\n\nLight is spent only where it carries meaning. The ground is pure black (#000, matching the PWA theme colour). Blue means flat, red means sharp, green means in tune, and a cool cyan marks the few controls that start or switch something on. Every other surface is a step of the same cool, near-neutral grey (hue 200), so a coloured pixel always says something. The screen has no cards, no shadows and no glass: controls are flat text and thin outline pills sitting directly on black.\n\nThe category's analogue gauge, glowing arc and glass card are refused. So is decoration of any kind on the reading surface: the needle canvas, the note and the flat/sharp wedges are the whole show.",
+    "keyCharacteristics": [
+      "Pure black ground; one cool grey family for ink, lines and raised fills.",
+      "Three meaning colours (flat blue, sharp red, tune green) plus one control cue (cyan), never used decoratively.",
+      "Archivo variable for everything, tabular figures for every number, weight 800 only for the note name.",
+      "Flat outline pills and circles; no shadows, no cards, no gradients on the reading surface.",
+      "Motion only on state change, with one exponential ease-out."
+    ],
+    "rules": [
+      {
+        "name": "The Lamp Rule",
+        "body": "Saturated colour appears only when it means flat, sharp, in tune, or \"this control does something\". If a coloured pixel does not answer one of those, it is grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mirror Rule",
+        "body": "The canvas palette in `src/tuner/palette.ts` and the `--flat`, `--sharp`, `--tune` custom properties are the same values; change both or neither.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Heavy Rule",
+        "body": "Weight 800 belongs to the note name alone; nothing else on the screen goes above 700.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Glow Rule",
+        "body": "Lamps are solid fills on black; nothing glows, blooms or casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the ground pure black (#000) and every neutral on the hue-200 grey steps (Sheet, Raise, Raise 2, Line, Ink 3, Ink 2, Ink).",
+      "**Do** reserve Flat Blue (#4f6eff), Sharp Red (#ff5050) and Tune Green (#33f06e) for pitch state, and pair each with position, a wedge or text so colour is never the only signal.",
+      "**Do** use Cue Cyan (#35d2f4) only for start, on-state, focus and the capo badge.",
+      "**Do** set every number in tabular figures and keep weight 800 for the note name alone.",
+      "**Do** build controls as flat outline pills or circles on black with 1px or 1.5px Line borders and a 44px minimum hit target.",
+      "**Do** animate only state changes, with the ease-out `cubic-bezier(0.16, 1, 0.3, 1)` at 160ms or 240ms, and respect reduced motion.",
+      "**Do** change `src/tuner/palette.ts` and the `--flat`/`--sharp`/`--tune` tokens together."
+    ],
+    "donts": [
+      "**Don't** draw an analogue gauge, a glowing arc, or a glass card; the needle is a row of dots.",
+      "**Don't** add box-shadows, glows, blur or decorative gradients anywhere.",
+      "**Don't** wrap content in cards; sheets are the only panel and they hold settings, not the reading.",
+      "**Don't** use a second typeface or a fallback glyph for the sharp sign; use the authored SVG accidental.",
+      "**Don't** put saturated colour on anything that does not mean flat, sharp, in tune or \"control\"."
+    ]
+  }
+}
