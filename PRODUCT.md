@@ -35,7 +35,7 @@ A harmonic-comb pitch detector (whitened FFT spectrum, per-candidate partial sco
 - Settings: A4 calibration and capo/shift in semitones, all persisted on the device. Analysis runs at a fixed 30 frames per second (no power-saving mode: the measured cost is about 1% of a core, and a lower rate makes the needle and the stability gate worse).
 - No reference-tone playback; strings are selected by detection only.
 - No custom tuning editor (not requested).
-- Stack: Vue 3, Pinia, TypeScript, Less, Vite with vite-plugin-pwa; deployed to Cloudflare Pages.
+- Stack: Vue 3, Pinia, TypeScript, Less, Vite with vite-plugin-pwa; deployed to GitHub Pages.
 
 ## Brand Commitments
 
